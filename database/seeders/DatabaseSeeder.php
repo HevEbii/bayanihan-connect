@@ -18,10 +18,13 @@ use App\Support\Role;
 use Illuminate\Database\Seeder;
 
 /**
- * Demo data for Bayanihan Connect. Every demo account uses the password "password".
+ * Demo data for Bayanihan Connect. Every demo account uses the password "password" locally;
+ * `php artisan bayanihan:demo-data` loads the same data on a live site with a password chosen there.
  */
 class DatabaseSeeder extends Seeder
 {
+    public static string $demoPassword = 'password';
+
     public function run(): void
     {
         $this->call(UnitSeeder::class);
@@ -29,7 +32,7 @@ class DatabaseSeeder extends Seeder
 
         // ---- Accounts (one per role) ----
         $mk = fn ($name, $email, $role, $phone = null) => User::create([
-            'name' => $name, 'email' => $email, 'role' => $role, 'phone' => $phone, 'password' => 'password', 'is_active' => true,
+            'name' => $name, 'email' => $email, 'role' => $role, 'phone' => $phone, 'password' => self::$demoPassword, 'is_active' => true,
         ]);
         $admin = $mk('System Administrator', 'admin@bayanihan.test', Role::ADMIN);
         $director = $mk('Rosario Villanueva', 'director@bayanihan.test', Role::DIRECTOR);

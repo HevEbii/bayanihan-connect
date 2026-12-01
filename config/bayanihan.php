@@ -13,4 +13,9 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    /*
+    | Password for the demo accounts loaded on a live site by `php artisan bayanihan:demo-data`.
+    */
+    'demo_password' => env('DEMO_PASSWORD'),
+
 ];
